@@ -1,0 +1,9 @@
+# A team its members are added to in the console. costnative_team_workspace_access grants it workspaces
+resource "costnative_team" "platform" {
+  name        = "Platform"
+  description = "Runs the shared Kubernetes clusters"
+
+  # An anomaly whose increase is mostly one of the team's segments also goes here, unless that
+  # segment names channels of its own.
+  anomaly_channel_ids = ["app_7c1e9a4d2b6f08e35a9c41"]
+}

@@ -1,0 +1,1 @@
+terraform import costnative_cost_alert.daily_rise alrt_0000000000000000000001

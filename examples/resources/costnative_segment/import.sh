@@ -1,0 +1,1 @@
+terraform import costnative_segment.checkout seg_0000000000000000000001

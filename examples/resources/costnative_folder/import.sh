@@ -1,0 +1,1 @@
+terraform import costnative_folder.teams fld_0000000000000000000001

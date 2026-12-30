@@ -1,0 +1,1 @@
+terraform import costnative_team.platform team_0000000000000000000001

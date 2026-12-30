@@ -1,0 +1,1 @@
+terraform import costnative_cost_report.monthly_by_service crp_0000000000000000000001

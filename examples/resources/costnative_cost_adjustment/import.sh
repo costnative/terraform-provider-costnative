@@ -1,0 +1,1 @@
+terraform import costnative_cost_adjustment.reseller cad_0000000000000000000001

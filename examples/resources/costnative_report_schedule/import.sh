@@ -1,0 +1,1 @@
+terraform import costnative_report_schedule.weekly crs_0000000000000000000001

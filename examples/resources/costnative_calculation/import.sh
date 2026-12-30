@@ -1,0 +1,1 @@
+terraform import costnative_calculation.cache_hit_rate clc_0000000000000000000001

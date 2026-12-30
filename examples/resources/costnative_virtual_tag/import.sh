@@ -1,0 +1,1 @@
+terraform import costnative_virtual_tag.team vtag_0000000000000000000001

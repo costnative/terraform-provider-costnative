@@ -1,0 +1,1 @@
+terraform import costnative_tag_key.environment tag_0000000000000000000001

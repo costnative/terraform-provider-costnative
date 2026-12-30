@@ -1,0 +1,5514 @@
+{
+  "costnative_allocation_rule": {
+    "import": "alr_",
+    "attributes": {
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "filter": {
+        "type": "String",
+        "required": true
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "is_enabled": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "priority": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to 100",
+        "validators": [
+          "value must be between -1000000 and 1000000"
+        ]
+      },
+      "segment_id": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must start with seg_"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_budget": {
+    "import": "bud_",
+    "attributes": {
+      "alerts": {
+        "type": "ListNested",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to [{\"basis\":\"actual\",\"channel_ids\":\u003cnull\u003e,\"threshold_percent\":50},{\"basis\":\"actual\",\"channel_ids\":\u003cnull\u003e,\"threshold_percent\":80},{\"basis\":\"actual\",\"channel_ids\":\u003cnull\u003e,\"threshold_percent\":100}]",
+        "validators": [
+          "list must contain at least 1 elements",
+          "must be listed by basis in the order actual, forecast, then by threshold_percent lowest first, each pair once"
+        ]
+      },
+      "alerts.basis": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to actual",
+        "validators": [
+          "value must be one of: [\"actual\" \"forecast\"]"
+        ]
+      },
+      "alerts.channel_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must start with app_",
+          "set must contain at least 1 elements"
+        ]
+      },
+      "alerts.threshold_percent": {
+        "type": "Int64",
+        "required": true,
+        "validators": [
+          "value must be between 1 and 200"
+        ]
+      },
+      "amount": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that one and only one attribute from this collection is set: \"[periods]\"",
+          "must be a decimal amount above 0 with at most two decimals and 16 integer digits, such as \"1250.50\""
+        ]
+      },
+      "cost_basis": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"billed\" \"effective\" \"list\" \"contracted\"]"
+        ]
+      },
+      "cost_report_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that if an attribute is set, these are not set: \"[segment_id]\"",
+          "must start with crp_"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "currency": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must be an ISO 4217 code in capitals, such as EUR"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "interval_count": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "default": "value defaults to 1",
+        "validators": [
+          "value must be between 1 and 366"
+        ]
+      },
+      "interval_unit": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "default": "value defaults to month",
+        "validators": [
+          "value must be one of: [\"day\" \"week\" \"month\" \"year\"]"
+        ]
+      },
+      "is_open_ended": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "lines": {
+        "type": "MapNested",
+        "optional": true,
+        "validators": [
+          "Ensure that if an attribute is set, also these are set: \"[split_by]\"",
+          "key must satisfy all validations: must be 1 to 512 characters (UTF-16 code units) + must not be blank",
+          "map must contain at least 1 elements and at most 50 elements"
+        ]
+      },
+      "lines.amount": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that one and only one attribute from this collection is set: \"[\u003c.amounts]\"",
+          "must be 0 or more, below 10,000,000,000,000,000, with at most 2 decimals"
+        ]
+      },
+      "lines.amounts": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 1000 elements"
+        ]
+      },
+      "lines.amounts.amount": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 0 or more, below 10,000,000,000,000,000, with at most 2 decimals"
+        ]
+      },
+      "lines.amounts.start_date": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "lines.channel_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must start with app_",
+          "set must contain at least 1 elements"
+        ]
+      },
+      "lines.team_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with team_"
+        ]
+      },
+      "measure": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "default": "value defaults to cost",
+        "validators": [
+          "value must be one of: [\"cost\" \"usage\"]"
+        ]
+      },
+      "message_note": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 300 characters"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "notify_user_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with usr_"
+        ]
+      },
+      "periods": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 1000 elements"
+        ]
+      },
+      "periods.amount": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be a decimal amount above 0 with at most two decimals and 16 integer digits, such as \"1250.50\""
+        ]
+      },
+      "periods.start_date": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "segment_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with seg_"
+        ]
+      },
+      "send_weekly_summary": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "split_by": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "split_by.dimension": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"provider\" \"providerName\" \"subAccount\" \"serviceName\" \"region\" \"resourceName\" \"chargeCategory\" \"tag\" \"virtualTag\" \"segment\" \"cluster\" \"namespace\" \"billingAccount\" \"serviceCategory\" \"serviceSubcategory\" \"usageUnit\" \"chargeClass\" \"tagged\" \"resourceId\" \"commitmentStatus\" \"commitmentType\" \"pricingCategory\" \"sku\" \"commitmentId\" \"operation\" \"chargeDescription\" \"resourceType\" \"productFamily\" \"skuId\" \"invoiceId\" \"invoiceIssuer\" \"billingPeriod\" \"resourceGroup\" \"availabilityZone\" \"chargeFrequency\" \"marketplace\" \"regionCountry\" \"workload\" \"nodePool\" \"machineType\" \"machineFamily\" \"lookupColumn\" \"purchaseOption\" \"connection\"]"
+        ]
+      },
+      "split_by.key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "start_date": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "usage_unit": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 64 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_business_metric": {
+    "import": "bmt_",
+    "attributes": {
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "gap_fill": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to none",
+        "validators": [
+          "value must be one of: [\"none\" \"zero\" \"carryForward\"]"
+        ]
+      },
+      "granularity": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "default": "value defaults to day",
+        "validators": [
+          "value must be one of: [\"day\" \"hour\"]"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "label_columns": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "replaces": true,
+        "validators": [
+          "each column named, at most 100 characters, not starting like a formula, not date or amount, and different from the others ignoring case",
+          "set must contain at least 1 elements and at most 5 elements"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "roll_up": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to sum",
+        "validators": [
+          "value must be one of: [\"sum\" \"average\" \"maximum\" \"minimum\" \"last\"]"
+        ]
+      },
+      "unit": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 50 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_business_metric_source": {
+    "import": "bmt_",
+    "attributes": {
+      "business_metric_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with bmt_"
+        ]
+      },
+      "connection_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with prv_"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "query": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be one JSON object with one member, named after what the query reads"
+        ]
+      },
+      "stored_query": {
+        "type": "String",
+        "computed": true
+      },
+      "workspace_id": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "costnative_calculation": {
+    "import": "clc_",
+    "attributes": {
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "description": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 500 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "display": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to number",
+        "validators": [
+          "value must be one of: [\"number\" \"percent\"]"
+        ]
+      },
+      "formula": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "inputs": {
+        "type": "ListNested",
+        "required": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 4 elements"
+        ]
+      },
+      "inputs.filter": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must not be blank"
+        ]
+      },
+      "inputs.letter": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be A, B, C or D"
+        ]
+      },
+      "inputs.measure": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"cost\" \"usage\" \"count\" \"normalizedUsage\"]"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "scale": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to 1",
+        "validators": [
+          "value must be one of: [\"1\" \"100\" \"1000\" \"1000000\" \"1000000000\"]"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_connection": {
+    "import": "prv_",
+    "attributes": {
+      "account_id": {
+        "type": "String",
+        "computed": true
+      },
+      "authentication_method": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to providerDefault",
+        "validators": [
+          "value must be one of: [\"providerDefault\" \"federated\"]"
+        ]
+      },
+      "collect_hourly": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "credentials": {
+        "type": "Map of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "key must satisfy all validations: must not name a secret, which belongs in secret_credentials + must not name authentication, which is authentication_method"
+        ]
+      },
+      "custom_provider": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "custom_provider.column_mapping": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "custom_provider.column_mapping.columns": {
+        "type": "Map of basetypes.StringType",
+        "required": true,
+        "validators": [
+          "element value must satisfy all validations: must not be blank, or start or end with a space"
+        ]
+      },
+      "custom_provider.column_mapping.date_format": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to yyyy-MM-dd",
+        "validators": [
+          "value must be one of: [\"yyyy-MM-dd\" \"dd.MM.yyyy\" \"dd/MM/yyyy\" \"MM/dd/yyyy\" \"yyyy/MM/dd\" \"yyyyMMdd\" \"iso8601\"]"
+        ]
+      },
+      "custom_provider.column_mapping.decimal_separator": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to .",
+        "validators": [
+          "value must be one of: [\".\" \",\"]"
+        ]
+      },
+      "custom_provider.column_mapping.delimiter": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to ,",
+        "validators": [
+          "value must be one of: [\",\" \";\" \"\\t\" \"|\"]"
+        ]
+      },
+      "custom_provider.column_mapping.encoding": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to utf-8",
+        "validators": [
+          "value must be one of: [\"utf-8\" \"windows-1252\"]"
+        ]
+      },
+      "custom_provider.column_mapping.is_period_end_inclusive": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "custom_provider.column_mapping.tags": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must not be blank, or start or end with a space",
+          "set must contain at least 1 elements"
+        ]
+      },
+      "custom_provider.column_mapping.values": {
+        "type": "Map of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must not be blank, or start or end with a space",
+          "map must contain at least 1 elements"
+        ]
+      },
+      "custom_provider.hetzner_customer_number": {
+        "type": "String",
+        "optional": true
+      },
+      "custom_provider.upload_format": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"focusCsv\" \"mappedCsv\" \"eInvoice\" \"hetznerStatement\"]"
+        ]
+      },
+      "deletion_protection": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "description": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be at most 1000 characters (UTF-16 code units)"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "is_automatic_sync_enabled": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 255 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "provider_key": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "value must be one of: [\"aws\" \"azure\" \"gcp\" \"oracle\" \"alibaba\" \"ibm\" \"digitalOcean\" \"linode\" \"vultr\" \"hetzner\" \"tCloudPublic\" \"upCloud\" \"gcore\" \"leaseweb\" \"ovh\" \"scaleway\" \"ionos\" \"coreWeave\" \"kubernetes\" \"openShift\" \"rancher\" \"databricks\" \"snowflake\" \"snowflakeFocus\" \"bigQuery\" \"redshift\" \"firebolt\" \"starburst\" \"mongoDbAtlas\" \"planetScale\" \"cockroachDb\" \"redis\" \"supabase\" \"neon\" \"fauna\" \"timescale\" \"clickHouseCloud\" \"aiven\" \"datadog\" \"newRelic\" \"splunk\" \"elastic\" \"grafana\" \"dynatrace\" \"honeycomb\" \"coralogix\" \"confluent\" \"kafka\" \"pulsar\" \"temporalCloud\" \"cloudflare\" \"fastly\" \"akamai\" \"cloudFront\" \"bunny\" \"gitHub\" \"gitLab\" \"circleCi\" \"buildkite\" \"codefresh\" \"vercel\" \"netlify\" \"railway\" \"render\" \"fly\" \"heroku\" \"cleverCloud\" \"scalingo\" \"upsun\" \"openAi\" \"anthropic\" \"huggingFace\" \"cohere\" \"replicate\" \"azureOpenAi\" \"awsBedrock\" \"vertexAi\" \"cursor\" \"openRouter\" \"mistral\" \"deepl\" \"twilio\" \"sendGrid\" \"mailgun\" \"salesforce\" \"atlassian\" \"slack\" \"zoom\" \"ramp\" \"elevenLabs\" \"fireworksAi\" \"togetherAi\" \"xAi\" \"deepgram\" \"baseten\" \"cartesia\" \"bytePlus\" \"klingAi\" \"liteLlm\" \"metronome\" \"amplitude\" \"googleSheets\" \"tsuga\" \"bigQueryTable\" \"parquetFiles\" \"langfuse\" \"custom\" \"focusExport\" \"cloudKitty\"]"
+        ]
+      },
+      "repeats_connected_bill": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "secret_credentials": {
+        "type": "Map of basetypes.StringType",
+        "optional": true,
+        "sensitive": true
+      },
+      "settings": {
+        "type": "Map of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must not be blank"
+        ]
+      },
+      "sync_interval_minutes": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to 1440",
+        "validators": [
+          "value must be between 60 and 10080"
+        ]
+      }
+    }
+  },
+  "costnative_cost_adjustment": {
+    "import": "cad_",
+    "attributes": {
+      "account_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must not be blank",
+          "set must contain at least 1 elements and at most 50 elements"
+        ]
+      },
+      "connection_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with prv_"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "end_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD",
+          "must not be before start_date"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 100 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "percent": {
+        "type": "Float64",
+        "required": true,
+        "validators": [
+          "must have at most 2 decimals",
+          "value must be between -90.000000 and 100.000000",
+          "value must be none of: [\"0.000000\"]"
+        ]
+      },
+      "priority": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be between 1 and 1000000"
+        ]
+      },
+      "provider_key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that one and only one attribute from this collection is set: \"[connection_id]\"",
+          "value must be one of: [\"aws\" \"azure\" \"gcp\" \"oracle\" \"alibaba\" \"ibm\" \"digitalOcean\" \"linode\" \"vultr\" \"hetzner\" \"tCloudPublic\" \"upCloud\" \"gcore\" \"leaseweb\" \"ovh\" \"scaleway\" \"ionos\" \"coreWeave\" \"kubernetes\" \"openShift\" \"rancher\" \"databricks\" \"snowflake\" \"snowflakeFocus\" \"bigQuery\" \"redshift\" \"firebolt\" \"starburst\" \"mongoDbAtlas\" \"planetScale\" \"cockroachDb\" \"redis\" \"supabase\" \"neon\" \"fauna\" \"timescale\" \"clickHouseCloud\" \"aiven\" \"datadog\" \"newRelic\" \"splunk\" \"elastic\" \"grafana\" \"dynatrace\" \"honeycomb\" \"coralogix\" \"confluent\" \"kafka\" \"pulsar\" \"temporalCloud\" \"cloudflare\" \"fastly\" \"akamai\" \"cloudFront\" \"bunny\" \"gitHub\" \"gitLab\" \"circleCi\" \"buildkite\" \"codefresh\" \"vercel\" \"netlify\" \"railway\" \"render\" \"fly\" \"heroku\" \"cleverCloud\" \"scalingo\" \"upsun\" \"openAi\" \"anthropic\" \"huggingFace\" \"cohere\" \"replicate\" \"azureOpenAi\" \"awsBedrock\" \"vertexAi\" \"cursor\" \"openRouter\" \"mistral\" \"deepl\" \"twilio\" \"sendGrid\" \"mailgun\" \"salesforce\" \"atlassian\" \"slack\" \"zoom\" \"ramp\" \"elevenLabs\" \"fireworksAi\" \"togetherAi\" \"xAi\" \"deepgram\" \"baseten\" \"cartesia\" \"bytePlus\" \"klingAi\" \"liteLlm\" \"metronome\" \"amplitude\" \"googleSheets\" \"tsuga\" \"bigQueryTable\" \"parquetFiles\" \"langfuse\" \"custom\" \"focusExport\" \"cloudKitty\"]"
+        ]
+      },
+      "service_names": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must not be blank",
+          "set must contain at least 1 elements and at most 50 elements"
+        ]
+      },
+      "start_date": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      }
+    }
+  },
+  "costnative_cost_alert": {
+    "import": "alrt_",
+    "attributes": {
+      "blocks": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 3 elements"
+        ]
+      },
+      "blocks.direction": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"both\" \"increases\" \"decreases\"]"
+        ]
+      },
+      "blocks.group_by": {
+        "type": "ListNested",
+        "required": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 4 elements"
+        ]
+      },
+      "blocks.group_by.dimension": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"provider\" \"providerName\" \"subAccount\" \"serviceName\" \"region\" \"resourceName\" \"chargeCategory\" \"tag\" \"virtualTag\" \"segment\" \"cluster\" \"namespace\" \"billingAccount\" \"serviceCategory\" \"serviceSubcategory\" \"usageUnit\" \"chargeClass\" \"tagged\" \"resourceId\" \"commitmentStatus\" \"commitmentType\" \"pricingCategory\" \"sku\" \"commitmentId\" \"operation\" \"chargeDescription\" \"resourceType\" \"productFamily\" \"skuId\" \"invoiceId\" \"invoiceIssuer\" \"billingPeriod\" \"resourceGroup\" \"availabilityZone\" \"chargeFrequency\" \"marketplace\" \"regionCountry\" \"workload\" \"nodePool\" \"machineType\" \"machineFamily\" \"lookupColumn\" \"purchaseOption\" \"connection\"]"
+        ]
+      },
+      "blocks.group_by.key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "blocks.layout": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"tree\" \"table\"]"
+        ]
+      },
+      "blocks.limit": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be between 5 and 20"
+        ]
+      },
+      "blocks.min_amount": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must be a non-negative decimal with at most eight decimals, such as 25 or 12.5"
+        ]
+      },
+      "blocks.min_percent": {
+        "type": "Float64",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be at least 0.000000"
+        ]
+      },
+      "blocks.type": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"topGroups\" \"changes\"]"
+        ]
+      },
+      "channel_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must start with app_",
+          "set must contain at least 1 elements"
+        ]
+      },
+      "condition": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "condition.comparison_filter": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "condition.comparison_mode": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"none\" \"shiftDays\" \"sameDayLastMonth\" \"previousPeriod\" \"filter\"]"
+        ]
+      },
+      "condition.days_of_week": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: value must be one of: [\"monday\" \"tuesday\" \"wednesday\" \"thursday\" \"friday\" \"saturday\" \"sunday\"]",
+          "set must contain at least 1 elements and at most 6 elements"
+        ]
+      },
+      "condition.direction": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"increases\" \"decreases\" \"both\"]"
+        ]
+      },
+      "condition.measure": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"cost\" \"unitCost\" \"grossMargin\" \"commitmentCoverage\" \"usage\"]"
+        ]
+      },
+      "condition.period_to_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"week\" \"month\" \"quarter\"]"
+        ]
+      },
+      "condition.rolling_days": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be between 1 and 90"
+        ]
+      },
+      "condition.shift_days": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be between 1 and 365"
+        ]
+      },
+      "condition.usage_unit": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 50 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "connection_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must start with prv_",
+          "set must contain at least 1 elements"
+        ]
+      },
+      "consecutive_days": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to 1",
+        "validators": [
+          "value must be between 1 and 6"
+        ]
+      },
+      "cost_basis": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"billed\" \"effective\" \"list\" \"contracted\"]"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "evaluation_interval_minutes": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to 60",
+        "validators": [
+          "value must be between 15 and 1440"
+        ]
+      },
+      "filter": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "group_by": {
+        "type": "ListNested",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to []",
+        "validators": [
+          "list must contain at most 1 elements"
+        ]
+      },
+      "group_by.dimension": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"provider\" \"providerName\" \"subAccount\" \"serviceName\" \"region\" \"resourceName\" \"chargeCategory\" \"tag\" \"virtualTag\" \"segment\" \"cluster\" \"namespace\" \"billingAccount\" \"serviceCategory\" \"serviceSubcategory\" \"usageUnit\" \"chargeClass\" \"tagged\" \"resourceId\" \"commitmentStatus\" \"commitmentType\" \"pricingCategory\" \"sku\" \"commitmentId\" \"operation\" \"chargeDescription\" \"resourceType\" \"productFamily\" \"skuId\" \"invoiceId\" \"invoiceIssuer\" \"billingPeriod\" \"resourceGroup\" \"availabilityZone\" \"chargeFrequency\" \"marketplace\" \"regionCountry\" \"workload\" \"nodePool\" \"machineType\" \"machineFamily\" \"lookupColumn\" \"purchaseOption\" \"connection\"]"
+        ]
+      },
+      "group_by.key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "include_unsettled_days": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "is_enabled": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "message_note": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 300 characters"
+        ]
+      },
+      "min_amount": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a decimal amount above 0 with at most 8 decimals, such as \"1250.50\""
+        ]
+      },
+      "min_spend": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a decimal amount above 0 with at most 8 decimals, such as \"1250.50\""
+        ]
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 255 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "new_value_days": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be between 7 and 90"
+        ]
+      },
+      "notify_on_recovery": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "notify_user_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with usr_"
+        ]
+      },
+      "saved_filter_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with flt_"
+        ]
+      },
+      "severity": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to warning",
+        "validators": [
+          "value must be one of: [\"info\" \"warning\" \"critical\"]"
+        ]
+      },
+      "threshold": {
+        "type": "SingleNested",
+        "required": true
+      },
+      "threshold.amount": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a decimal amount with at most 8 decimals, such as \"1250.50\""
+        ]
+      },
+      "threshold.percent": {
+        "type": "Float64",
+        "optional": true
+      },
+      "threshold.percentage_points": {
+        "type": "Float64",
+        "optional": true
+      },
+      "type": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"cost\" \"tagCoverage\" \"anomaly\"]"
+        ]
+      },
+      "unit_cost": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "unit_cost.business_metric_id": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must start with bmt_"
+        ]
+      },
+      "unit_cost.label_filter": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 5 elements"
+        ]
+      },
+      "unit_cost.label_filter.key": {
+        "type": "String",
+        "required": true
+      },
+      "unit_cost.label_filter.values": {
+        "type": "Set of basetypes.StringType",
+        "required": true,
+        "validators": [
+          "set must contain at least 1 elements"
+        ]
+      },
+      "unit_cost.scale": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to 1",
+        "validators": [
+          "value must be one of: [\"1\" \"100\" \"1000\" \"1000000\" \"1000000000\"]"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_cost_alert_access": {
+    "import": "alrt_",
+    "attributes": {
+      "cost_alert_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with alrt_"
+        ]
+      },
+      "grants": {
+        "type": "SetNested",
+        "required": true
+      },
+      "grants.access_level": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"canView\" \"canEdit\" \"canManage\"]"
+        ]
+      },
+      "grants.principal_id": {
+        "type": "String",
+        "optional": true
+      },
+      "grants.principal_type": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"user\" \"team\" \"organization\"]"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "workspace_id": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "costnative_cost_report": {
+    "import": "crp_",
+    "attributes": {
+      "calculations": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 5 elements"
+        ]
+      },
+      "calculations.calculation_id": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must start with clc_"
+        ]
+      },
+      "calculations.is_on_chart": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "change_points": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "change_points.ignore_weekends": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "chart": {
+        "type": "SingleNested",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to {\"axis\":\"date\",\"type\":\"stackedBar\",\"values\":\"amount\"}"
+      },
+      "chart.axis": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to date",
+        "validators": [
+          "value must be one of: [\"date\" \"group\"]"
+        ]
+      },
+      "chart.type": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to stackedBar",
+        "validators": [
+          "value must be one of: [\"line\" \"bar\" \"stackedBar\" \"area\" \"pie\" \"table\" \"waterfall\"]"
+        ]
+      },
+      "chart.values": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to amount",
+        "validators": [
+          "value must be one of: [\"amount\" \"percentOfTotal\"]"
+        ]
+      },
+      "comparison": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "comparison.end_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD",
+          "must not be before start_date"
+        ]
+      },
+      "comparison.mode": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"previousPeriod\" \"samePeriodLastYear\" \"custom\"]"
+        ]
+      },
+      "comparison.start_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "cost_basis": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"billed\" \"effective\" \"list\" \"contracted\"]"
+        ]
+      },
+      "count_of": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "count_of.dimension": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"provider\" \"providerName\" \"subAccount\" \"serviceName\" \"region\" \"resourceName\" \"chargeCategory\" \"tag\" \"virtualTag\" \"segment\" \"cluster\" \"namespace\" \"billingAccount\" \"serviceCategory\" \"serviceSubcategory\" \"usageUnit\" \"chargeClass\" \"tagged\" \"resourceId\" \"commitmentStatus\" \"commitmentType\" \"pricingCategory\" \"sku\" \"commitmentId\" \"operation\" \"chargeDescription\" \"resourceType\" \"productFamily\" \"skuId\" \"invoiceId\" \"invoiceIssuer\" \"billingPeriod\" \"resourceGroup\" \"availabilityZone\" \"chargeFrequency\" \"marketplace\" \"regionCountry\" \"workload\" \"nodePool\" \"machineType\" \"machineFamily\" \"lookupColumn\" \"purchaseOption\" \"connection\"]"
+        ]
+      },
+      "count_of.key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "date_range": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"thisMonth\" \"lastMonth\" \"last7Days\" \"last30Days\" \"last90Days\" \"yearToDate\" \"thisQuarter\" \"lastQuarter\" \"thisYear\" \"lastYear\" \"last3Days\" \"last14Days\" \"last3Months\" \"last6Months\" \"last12Months\" \"last24Months\" \"last36Months\" \"last3CompleteMonths\" \"last6CompleteMonths\" \"last12CompleteMonths\" \"last24CompleteMonths\" \"last36CompleteMonths\" \"throughMonthEnd\" \"throughNextMonth\" \"throughNext3Months\" \"throughNext6Months\" \"thisWeek\" \"lastWeek\" \"last4Weeks\" \"last12Weeks\" \"last4CompleteWeeks\" \"last12CompleteWeeks\" \"throughQuarterEnd\" \"throughYearEnd\" \"custom\"]"
+        ]
+      },
+      "end_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD",
+          "must not be before start_date"
+        ]
+      },
+      "filter": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must name at least one clause"
+        ]
+      },
+      "folder_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with fld_"
+        ]
+      },
+      "forecast": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "forecast.by_group": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "formula": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "granularity": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"hour\" \"day\" \"week\" \"month\" \"quarter\" \"cumulative\"]"
+        ]
+      },
+      "group_by": {
+        "type": "ListNested",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to [{\"dimension\":\"serviceName\",\"key\":\u003cnull\u003e}]",
+        "validators": [
+          "list must contain at most 4 elements"
+        ]
+      },
+      "group_by.dimension": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"provider\" \"providerName\" \"subAccount\" \"serviceName\" \"region\" \"resourceName\" \"chargeCategory\" \"tag\" \"virtualTag\" \"segment\" \"cluster\" \"namespace\" \"billingAccount\" \"serviceCategory\" \"serviceSubcategory\" \"usageUnit\" \"chargeClass\" \"tagged\" \"resourceId\" \"commitmentStatus\" \"commitmentType\" \"pricingCategory\" \"sku\" \"commitmentId\" \"operation\" \"chargeDescription\" \"resourceType\" \"productFamily\" \"skuId\" \"invoiceId\" \"invoiceIssuer\" \"billingPeriod\" \"resourceGroup\" \"availabilityZone\" \"chargeFrequency\" \"marketplace\" \"regionCountry\" \"workload\" \"nodePool\" \"machineType\" \"machineFamily\" \"lookupColumn\" \"purchaseOption\" \"connection\"]"
+        ]
+      },
+      "group_by.key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "include_credits": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "include_refunds": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "include_tax": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "measure": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to cost",
+        "validators": [
+          "value must be one of: [\"cost\" \"usage\" \"normalizedUsage\" \"count\"]"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "saved_filter_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with flt_"
+        ]
+      },
+      "series": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 5 elements"
+        ]
+      },
+      "series.budget_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with bud_"
+        ]
+      },
+      "series.business_metric_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with bmt_"
+        ]
+      },
+      "series.cost_basis": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"billed\" \"effective\" \"list\" \"contracted\"]"
+        ]
+      },
+      "series.filter": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must name at least one clause"
+        ]
+      },
+      "series.label_filter": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 5 elements"
+        ]
+      },
+      "series.label_filter.key": {
+        "type": "String",
+        "required": true
+      },
+      "series.label_filter.values": {
+        "type": "Set of basetypes.StringType",
+        "required": true,
+        "validators": [
+          "set must contain at least 1 elements"
+        ]
+      },
+      "series.letter": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"B\" \"C\" \"D\" \"E\" \"F\"]"
+        ]
+      },
+      "series.measure": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"cost\" \"usage\" \"normalizedUsage\" \"count\"]"
+        ]
+      },
+      "series.shift_bins": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be between 0 and 12"
+        ]
+      },
+      "series.type": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"cost\" \"businessMetric\" \"budget\"]"
+        ]
+      },
+      "shared_cost_display": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"split\" \"shownOnItsOwn\"]"
+        ]
+      },
+      "show_estimates": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "start_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "unit_cost": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "unit_cost.business_metric_id": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must start with bmt_"
+        ]
+      },
+      "unit_cost.label_filter": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 5 elements"
+        ]
+      },
+      "unit_cost.label_filter.key": {
+        "type": "String",
+        "required": true
+      },
+      "unit_cost.label_filter.values": {
+        "type": "Set of basetypes.StringType",
+        "required": true,
+        "validators": [
+          "set must contain at least 1 elements"
+        ]
+      },
+      "unit_cost.method": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to perUnit",
+        "validators": [
+          "value must be one of: [\"perUnit\" \"grossMargin\" \"metricValue\"]"
+        ]
+      },
+      "unit_cost.name": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 100 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "unit_cost.scale": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to 1",
+        "validators": [
+          "value must be one of: [\"1\" \"100\" \"1000\" \"1000000\" \"1000000000\"]"
+        ]
+      },
+      "unit_cost.target_max": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a decimal with at most eight decimals, such as 25 or -12.5"
+        ]
+      },
+      "unit_cost.target_min": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a decimal with at most eight decimals, such as 25 or -12.5"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_cost_report_access": {
+    "import": "crp_",
+    "attributes": {
+      "cost_report_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with crp_"
+        ]
+      },
+      "grants": {
+        "type": "SetNested",
+        "required": true
+      },
+      "grants.access_level": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"canView\" \"canEdit\" \"canManage\"]"
+        ]
+      },
+      "grants.principal_id": {
+        "type": "String",
+        "optional": true
+      },
+      "grants.principal_type": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"user\" \"team\" \"organization\"]"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "workspace_id": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "costnative_dashboard": {
+    "import": "dsh_",
+    "attributes": {
+      "comparison_mode": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"previousPeriod\" \"samePeriodLastYear\"]"
+        ]
+      },
+      "cost_basis": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"billed\" \"effective\" \"list\" \"contracted\"]"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "date_range": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to last30Days",
+        "validators": [
+          "value must be one of: [\"thisMonth\" \"lastMonth\" \"last7Days\" \"last30Days\" \"last90Days\" \"yearToDate\" \"thisQuarter\" \"lastQuarter\" \"thisYear\" \"lastYear\" \"last3Days\" \"last14Days\" \"last3Months\" \"last6Months\" \"last12Months\" \"last24Months\" \"last36Months\" \"last3CompleteMonths\" \"last6CompleteMonths\" \"last12CompleteMonths\" \"last24CompleteMonths\" \"last36CompleteMonths\" \"throughMonthEnd\" \"throughNextMonth\" \"throughNext3Months\" \"throughNext6Months\" \"thisWeek\" \"lastWeek\" \"last4Weeks\" \"last12Weeks\" \"last4CompleteWeeks\" \"last12CompleteWeeks\" \"throughQuarterEnd\" \"throughYearEnd\" \"custom\"]"
+        ]
+      },
+      "description": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 500 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "end_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD",
+          "must not be before start_date"
+        ]
+      },
+      "filter": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must name at least one clause"
+        ]
+      },
+      "folder_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with fld_"
+        ]
+      },
+      "granularity": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to day",
+        "validators": [
+          "value must be one of: [\"hour\" \"day\" \"week\" \"month\" \"quarter\" \"cumulative\"]"
+        ]
+      },
+      "group_by": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 4 elements"
+        ]
+      },
+      "group_by.dimension": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"provider\" \"providerName\" \"subAccount\" \"serviceName\" \"region\" \"resourceName\" \"chargeCategory\" \"tag\" \"virtualTag\" \"segment\" \"cluster\" \"namespace\" \"billingAccount\" \"serviceCategory\" \"serviceSubcategory\" \"usageUnit\" \"chargeClass\" \"tagged\" \"resourceId\" \"commitmentStatus\" \"commitmentType\" \"pricingCategory\" \"sku\" \"commitmentId\" \"operation\" \"chargeDescription\" \"resourceType\" \"productFamily\" \"skuId\" \"invoiceId\" \"invoiceIssuer\" \"billingPeriod\" \"resourceGroup\" \"availabilityZone\" \"chargeFrequency\" \"marketplace\" \"regionCountry\" \"workload\" \"nodePool\" \"machineType\" \"machineFamily\" \"lookupColumn\" \"purchaseOption\" \"connection\"]"
+        ]
+      },
+      "group_by.key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "owner_user_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with usr_"
+        ]
+      },
+      "saved_filter_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with flt_"
+        ]
+      },
+      "start_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "tags": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must be 1 to 40 characters (UTF-16 code units)",
+          "set must contain at least 1 elements and at most 10 elements"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_dashboard_access": {
+    "import": "dsh_",
+    "attributes": {
+      "dashboard_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with dsh_"
+        ]
+      },
+      "grants": {
+        "type": "SetNested",
+        "required": true
+      },
+      "grants.access_level": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"canView\" \"canEdit\" \"canManage\"]"
+        ]
+      },
+      "grants.principal_id": {
+        "type": "String",
+        "optional": true
+      },
+      "grants.principal_type": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"user\" \"team\" \"organization\"]"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "workspace_id": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "costnative_dashboard_widget": {
+    "import": "dsh_:wdg_",
+    "attributes": {
+      "budget": {
+        "type": "SingleNested",
+        "optional": true,
+        "replaces": true
+      },
+      "budget.budget_id": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must start with bud_"
+        ]
+      },
+      "budget.display": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to kpi",
+        "validators": [
+          "value must be one of: [\"kpi\" \"table\"]"
+        ]
+      },
+      "cost_report": {
+        "type": "SingleNested",
+        "optional": true,
+        "replaces": true,
+        "validators": [
+          "Ensure that one and only one attribute from this collection is set: \"[budget,savings_view,text]\""
+        ]
+      },
+      "cost_report.changes": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "cost_report.changes.direction": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"both\" \"increases\" \"decreases\"]"
+        ]
+      },
+      "cost_report.changes.group_by": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 4 elements"
+        ]
+      },
+      "cost_report.changes.group_by.dimension": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"provider\" \"providerName\" \"subAccount\" \"serviceName\" \"region\" \"resourceName\" \"chargeCategory\" \"tag\" \"virtualTag\" \"segment\" \"cluster\" \"namespace\" \"billingAccount\" \"serviceCategory\" \"serviceSubcategory\" \"usageUnit\" \"chargeClass\" \"tagged\" \"resourceId\" \"commitmentStatus\" \"commitmentType\" \"pricingCategory\" \"sku\" \"commitmentId\" \"operation\" \"chargeDescription\" \"resourceType\" \"productFamily\" \"skuId\" \"invoiceId\" \"invoiceIssuer\" \"billingPeriod\" \"resourceGroup\" \"availabilityZone\" \"chargeFrequency\" \"marketplace\" \"regionCountry\" \"workload\" \"nodePool\" \"machineType\" \"machineFamily\" \"lookupColumn\" \"purchaseOption\" \"connection\"]"
+        ]
+      },
+      "cost_report.changes.group_by.key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "cost_report.changes.layout": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"tree\" \"table\"]"
+        ]
+      },
+      "cost_report.changes.limit": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be between 5 and 20"
+        ]
+      },
+      "cost_report.changes.min_amount": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a non-negative decimal with at most eight decimals, such as 25 or 12.5"
+        ]
+      },
+      "cost_report.changes.min_percent": {
+        "type": "Float64",
+        "optional": true,
+        "validators": [
+          "value must be at least 0.000000"
+        ]
+      },
+      "cost_report.chart": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "cost_report.chart.limit": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be between 1 and 8"
+        ]
+      },
+      "cost_report.chart.show_legend": {
+        "type": "Bool",
+        "optional": true
+      },
+      "cost_report.cost_report_id": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must start with crp_"
+        ]
+      },
+      "cost_report.display": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to chart",
+        "validators": [
+          "value must be one of: [\"chart\" \"table\" \"kpi\" \"changes\"]"
+        ]
+      },
+      "cost_report.kpi": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "cost_report.kpi.calculation_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with clc_"
+        ]
+      },
+      "cost_report.kpi.figure": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"total\" \"average\" \"formula\" \"unitCost\" \"calculation\" \"forecast\"]"
+        ]
+      },
+      "cost_report.palette": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"default\" \"muted\" \"vivid\" \"monochrome\"]"
+        ]
+      },
+      "cost_report.range": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "cost_report.range.comparison_mode": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"previousPeriod\" \"samePeriodLastYear\"]"
+        ]
+      },
+      "cost_report.range.date_range": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"thisMonth\" \"lastMonth\" \"last7Days\" \"last30Days\" \"last90Days\" \"yearToDate\" \"thisQuarter\" \"lastQuarter\" \"thisYear\" \"lastYear\" \"last3Days\" \"last14Days\" \"last3Months\" \"last6Months\" \"last12Months\" \"last24Months\" \"last36Months\" \"last3CompleteMonths\" \"last6CompleteMonths\" \"last12CompleteMonths\" \"last24CompleteMonths\" \"last36CompleteMonths\" \"throughMonthEnd\" \"throughNextMonth\" \"throughNext3Months\" \"throughNext6Months\" \"thisWeek\" \"lastWeek\" \"last4Weeks\" \"last12Weeks\" \"last4CompleteWeeks\" \"last12CompleteWeeks\" \"throughQuarterEnd\" \"throughYearEnd\" \"custom\"]"
+        ]
+      },
+      "cost_report.range.end_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD",
+          "must not be before start_date"
+        ]
+      },
+      "cost_report.range.granularity": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"hour\" \"day\" \"week\" \"month\" \"quarter\" \"cumulative\"]"
+        ]
+      },
+      "cost_report.range.start_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "cost_report.table": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "cost_report.table.decimals": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be between 0 and 4"
+        ]
+      },
+      "cost_report.table.hide_empty_rows": {
+        "type": "Bool",
+        "optional": true
+      },
+      "cost_report.table.limit": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be between 1 and 100"
+        ]
+      },
+      "cost_report.table.show_change": {
+        "type": "Bool",
+        "optional": true
+      },
+      "cost_report.table.show_change_percent": {
+        "type": "Bool",
+        "optional": true
+      },
+      "cost_report.table.show_previous_cost": {
+        "type": "Bool",
+        "optional": true
+      },
+      "cost_report.table.sort": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"cost\" \"change\" \"changePercent\" \"name\"]"
+        ]
+      },
+      "cost_report.table.sort_direction": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"ascending\" \"descending\"]"
+        ]
+      },
+      "cost_report.table.view": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"group\" \"period\" \"rows\"]"
+        ]
+      },
+      "cost_report.use_dashboard_grouping": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "dashboard_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with dsh_"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "position": {
+        "type": "SingleNested",
+        "required": true
+      },
+      "position.height": {
+        "type": "Int64",
+        "required": true,
+        "validators": [
+          "value must be at least 1"
+        ]
+      },
+      "position.width": {
+        "type": "Int64",
+        "required": true,
+        "validators": [
+          "value must be between 1 and 12"
+        ]
+      },
+      "position.x": {
+        "type": "Int64",
+        "required": true,
+        "validators": [
+          "value must be between 0 and 11"
+        ]
+      },
+      "position.y": {
+        "type": "Int64",
+        "required": true,
+        "validators": [
+          "value must be at least 0"
+        ]
+      },
+      "savings_view": {
+        "type": "SingleNested",
+        "optional": true,
+        "replaces": true
+      },
+      "savings_view.display": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to table",
+        "validators": [
+          "value must be one of: [\"table\" \"kpi\"]"
+        ]
+      },
+      "savings_view.savings_view_id": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must start with svw_"
+        ]
+      },
+      "text": {
+        "type": "SingleNested",
+        "optional": true,
+        "replaces": true
+      },
+      "text.content": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 10000 characters (UTF-16 code units)"
+        ]
+      },
+      "title": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "costnative_folder": {
+    "import": "fld_",
+    "attributes": {
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "parent_folder_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with fld_"
+        ]
+      },
+      "saved_filter_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with flt_"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_folder_access": {
+    "import": "fld_",
+    "attributes": {
+      "folder_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with fld_"
+        ]
+      },
+      "grants": {
+        "type": "SetNested",
+        "required": true
+      },
+      "grants.access_level": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"canView\" \"canEdit\" \"canManage\"]"
+        ]
+      },
+      "grants.principal_id": {
+        "type": "String",
+        "optional": true
+      },
+      "grants.principal_type": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"user\" \"team\" \"organization\"]"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "workspace_id": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "costnative_lookup_table": {
+    "import": "alk_",
+    "attributes": {
+      "columns": {
+        "type": "ListNested",
+        "required": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 5 elements"
+        ]
+      },
+      "columns.default_value": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be at most 256 characters (UTF-16 code units)"
+        ]
+      },
+      "columns.name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 64 characters (UTF-16 code units)"
+        ]
+      },
+      "columns.prefer_tag_key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 142 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "entries": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at most 10000 elements"
+        ]
+      },
+      "entries.end_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD",
+          "must not be before start_date"
+        ]
+      },
+      "entries.key": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 256 characters (UTF-16 code units)"
+        ]
+      },
+      "entries.start_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "entries.values": {
+        "type": "Map of basetypes.StringType",
+        "required": true,
+        "validators": [
+          "All values in the map must be configured",
+          "element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units)"
+        ]
+      },
+      "filter": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must name at least one clause"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "key_field": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"subAccount\" \"billingAccount\" \"serviceName\" \"serviceCategory\" \"region\" \"resourceGroup\" \"cluster\" \"namespace\" \"tag\"]"
+        ]
+      },
+      "key_tag_key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 142 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 100 characters (UTF-16 code units)",
+          "must not be blank"
+        ]
+      },
+      "patterns": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at most 100 elements"
+        ]
+      },
+      "patterns.end_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD",
+          "must not be before start_date"
+        ]
+      },
+      "patterns.pattern": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 256 characters (UTF-16 code units)",
+          "must be a regular expression in RE2 syntax"
+        ]
+      },
+      "patterns.start_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "patterns.values": {
+        "type": "Map of basetypes.StringType",
+        "required": true,
+        "validators": [
+          "All values in the map must be configured",
+          "element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units)"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_notification_channel": {
+    "import": "app_",
+    "attributes": {
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "email": {
+        "type": "SingleNested",
+        "optional": true,
+        "replaces": true
+      },
+      "email.recipients": {
+        "type": "Set of basetypes.StringType",
+        "required": true,
+        "validators": [
+          "element value must satisfy all validations: must be one email address",
+          "must name each value once, compared without case and surrounding spaces",
+          "set must contain at least 1 elements and at most 25 elements"
+        ]
+      },
+      "generated_signing_secret": {
+        "type": "String",
+        "computed": true,
+        "sensitive": true
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "is_enabled": {
+        "type": "Bool",
+        "computed": true
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "slack": {
+        "type": "SingleNested",
+        "optional": true,
+        "replaces": true
+      },
+      "slack.webhook_url": {
+        "type": "String",
+        "required": true,
+        "sensitive": true,
+        "validators": [
+          "must be an https:// address"
+        ]
+      },
+      "teams": {
+        "type": "SingleNested",
+        "optional": true,
+        "replaces": true
+      },
+      "teams.webhook_url": {
+        "type": "String",
+        "required": true,
+        "sensitive": true,
+        "validators": [
+          "must be an https:// address"
+        ]
+      },
+      "webhook": {
+        "type": "SingleNested",
+        "optional": true,
+        "replaces": true
+      },
+      "webhook.event_types": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: value must be one of: [\"cost_alert\" \"cost_alert_recovered\" \"budget_alert\" \"anomaly\" \"anomaly_status\" \"commitment_expiry\" \"credit_runway\" \"connection_stale\" \"connection_imported\" \"connection_health\" \"savings_finding_status\" \"tracked_spend_above_plan\" \"subscription_status\"]",
+          "set must contain at least 1 elements"
+        ]
+      },
+      "webhook.signing_secret": {
+        "type": "String",
+        "optional": true,
+        "sensitive": true,
+        "validators": [
+          "must be whsec_ followed by the padded base64 of 24 to 64 random bytes"
+        ]
+      },
+      "webhook.url": {
+        "type": "String",
+        "required": true,
+        "sensitive": true,
+        "validators": [
+          "must be an https:// address"
+        ]
+      }
+    }
+  },
+  "costnative_provider_trust_identity": {
+    "attributes": {
+      "audience": {
+        "type": "String",
+        "computed": true
+      },
+      "directory_customer_id": {
+        "type": "String",
+        "computed": true
+      },
+      "google_organization_id": {
+        "type": "String",
+        "computed": true
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "issuer": {
+        "type": "String",
+        "computed": true
+      },
+      "provider_key": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "value must be one of: [\"aws\" \"azure\" \"gcp\" \"oracle\" \"alibaba\" \"ibm\" \"digitalOcean\" \"linode\" \"vultr\" \"hetzner\" \"tCloudPublic\" \"upCloud\" \"gcore\" \"leaseweb\" \"ovh\" \"scaleway\" \"ionos\" \"coreWeave\" \"kubernetes\" \"openShift\" \"rancher\" \"databricks\" \"snowflake\" \"snowflakeFocus\" \"bigQuery\" \"redshift\" \"firebolt\" \"starburst\" \"mongoDbAtlas\" \"planetScale\" \"cockroachDb\" \"redis\" \"supabase\" \"neon\" \"fauna\" \"timescale\" \"clickHouseCloud\" \"aiven\" \"datadog\" \"newRelic\" \"splunk\" \"elastic\" \"grafana\" \"dynatrace\" \"honeycomb\" \"coralogix\" \"confluent\" \"kafka\" \"pulsar\" \"temporalCloud\" \"cloudflare\" \"fastly\" \"akamai\" \"cloudFront\" \"bunny\" \"gitHub\" \"gitLab\" \"circleCi\" \"buildkite\" \"codefresh\" \"vercel\" \"netlify\" \"railway\" \"render\" \"fly\" \"heroku\" \"cleverCloud\" \"scalingo\" \"upsun\" \"openAi\" \"anthropic\" \"huggingFace\" \"cohere\" \"replicate\" \"azureOpenAi\" \"awsBedrock\" \"vertexAi\" \"cursor\" \"openRouter\" \"mistral\" \"deepl\" \"twilio\" \"sendGrid\" \"mailgun\" \"salesforce\" \"atlassian\" \"slack\" \"zoom\" \"ramp\" \"elevenLabs\" \"fireworksAi\" \"togetherAi\" \"xAi\" \"deepgram\" \"baseten\" \"cartesia\" \"bytePlus\" \"klingAi\" \"liteLlm\" \"metronome\" \"amplitude\" \"googleSheets\" \"tsuga\" \"bigQueryTable\" \"parquetFiles\" \"langfuse\" \"custom\" \"focusExport\" \"cloudKitty\"]"
+        ]
+      },
+      "service_account_email": {
+        "type": "String",
+        "computed": true
+      },
+      "subject": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "costnative_report_schedule": {
+    "import": "crs_",
+    "attributes": {
+      "blocks": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 10 elements"
+        ]
+      },
+      "blocks.direction": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"both\" \"increases\" \"decreases\"]"
+        ]
+      },
+      "blocks.group_by": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 4 elements"
+        ]
+      },
+      "blocks.group_by.dimension": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"provider\" \"providerName\" \"subAccount\" \"serviceName\" \"region\" \"resourceName\" \"chargeCategory\" \"tag\" \"virtualTag\" \"segment\" \"cluster\" \"namespace\" \"billingAccount\" \"serviceCategory\" \"serviceSubcategory\" \"usageUnit\" \"chargeClass\" \"tagged\" \"resourceId\" \"commitmentStatus\" \"commitmentType\" \"pricingCategory\" \"sku\" \"commitmentId\" \"operation\" \"chargeDescription\" \"resourceType\" \"productFamily\" \"skuId\" \"invoiceId\" \"invoiceIssuer\" \"billingPeriod\" \"resourceGroup\" \"availabilityZone\" \"chargeFrequency\" \"marketplace\" \"regionCountry\" \"workload\" \"nodePool\" \"machineType\" \"machineFamily\" \"lookupColumn\" \"purchaseOption\" \"connection\"]"
+        ]
+      },
+      "blocks.group_by.key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "blocks.layout": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"tree\" \"table\"]"
+        ]
+      },
+      "blocks.limit": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be between 5 and 50"
+        ]
+      },
+      "blocks.min_amount": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must be a non-negative decimal with at most eight decimals, such as 25 or 12.5"
+        ]
+      },
+      "blocks.min_percent": {
+        "type": "Float64",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be at least 0.000000"
+        ]
+      },
+      "blocks.savings_view_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with svw_"
+        ]
+      },
+      "blocks.text": {
+        "type": "String",
+        "optional": true
+      },
+      "blocks.type": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"summary\" \"topGroups\" \"changes\" \"alerts\" \"text\" \"divider\" \"savings\"]"
+        ]
+      },
+      "channel_ids": {
+        "type": "Set of basetypes.StringType",
+        "required": true,
+        "validators": [
+          "element value must satisfy all validations: must start with app_",
+          "set must contain at least 1 elements"
+        ]
+      },
+      "cost_report_id": {
+        "type": "String",
+        "optional": true,
+        "replaces": true,
+        "validators": [
+          "Ensure that one and only one attribute from this collection is set: \"[dashboard_id]\"",
+          "must start with crp_"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "dashboard_id": {
+        "type": "String",
+        "optional": true,
+        "replaces": true,
+        "validators": [
+          "must start with dsh_"
+        ]
+      },
+      "day_of_month": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be between 1 and 28"
+        ]
+      },
+      "day_of_week": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"monday\" \"tuesday\" \"wednesday\" \"thursday\" \"friday\" \"saturday\" \"sunday\"]"
+        ]
+      },
+      "delivery_hour": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to 9",
+        "validators": [
+          "value must be between 0 and 23"
+        ]
+      },
+      "frequency": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"daily\" \"weekdays\" \"weekly\" \"monthly\" \"onDemand\"]"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "is_enabled": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "time_zone": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must be an IANA time zone, such as \"Europe/Berlin\""
+        ]
+      },
+      "week_of_month": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"first\" \"second\" \"third\" \"fourth\" \"last\"]"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_saved_filter": {
+    "import": "flt_",
+    "attributes": {
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "filter": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_savings_decline_rule": {
+    "import": "sdr_",
+    "attributes": {
+      "account_id": {
+        "type": "String",
+        "optional": true,
+        "replaces": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "end_date": {
+        "type": "String",
+        "optional": true,
+        "replaces": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "reason": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must be 1 to 1000 characters (UTF-16 code units)"
+        ]
+      },
+      "recommendation_type": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "source": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "value must be one of: [\"awsCostOptimizationHub\" \"azureAdvisor\" \"gcpRecommender\" \"billingAnalysis\" \"kubernetesAnalysis\" \"awsCostExplorer\" \"azureResourceGraph\" \"gcpClusterRecommender\" \"snowflakeUsage\" \"databricksUsage\" \"gitHubCopilotSeats\"]"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_savings_view": {
+    "import": "svw_",
+    "attributes": {
+      "account_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units)",
+          "must name each value once, compared without case and surrounding spaces",
+          "set must contain at least 1 elements and at most 50 elements"
+        ]
+      },
+      "connection_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must start with prv_",
+          "set must contain at least 1 elements and at most 50 elements"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "efforts": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: value must be one of: [\"low\" \"medium\" \"high\"]",
+          "set must contain at least 1 elements"
+        ]
+      },
+      "found_within_days": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be between 1 and 365"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "min_monthly_saving": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a decimal amount with at most 8 decimals, such as \"1250.50\""
+        ]
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "owner_name": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "owner_segment_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that if an attribute is set, these are not set: \"[owner_name]\"",
+          "must start with seg_"
+        ]
+      },
+      "regions": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units)",
+          "must name each value once, compared without case and surrounding spaces",
+          "set must contain at least 1 elements and at most 50 elements"
+        ]
+      },
+      "sources": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: value must be one of: [\"manual\" \"awsCostOptimizationHub\" \"azureAdvisor\" \"gcpRecommender\" \"curated\" \"billingAnalysis\" \"kubernetesAnalysis\" \"awsCostExplorer\" \"azureResourceGraph\" \"gcpClusterRecommender\" \"snowflakeUsage\" \"databricksUsage\" \"gitHubCopilotSeats\"]",
+          "set must contain at least 1 elements"
+        ]
+      },
+      "stage": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"toReview\" \"inProgress\" \"verified\" \"closed\"]"
+        ]
+      },
+      "types": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: value must be one of: [\"rightsizing\" \"idle\" \"generational\" \"storage\" \"commitmentPurchase\" \"extendedSupport\" \"pricingTier\" \"dataTransfer\" \"other\"]",
+          "set must contain at least 1 elements"
+        ]
+      },
+      "without_owner": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false",
+        "validators": [
+          "must not be true when one of these is set: owner_segment_id, owner_name"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_segment": {
+    "import": "seg_",
+    "attributes": {
+      "anomaly_channel_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must start with app_",
+          "set must contain at least 1 elements and at most 20 elements"
+        ]
+      },
+      "cost_center": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that one and only one attribute from this collection is set: \"[team_id]\"",
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "product": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "team_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with team_"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_shared_segment": {
+    "import": "seg_",
+    "attributes": {
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "split": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "split.business_metric_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with bmt_"
+        ]
+      },
+      "split.is_measured_usage_only": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "split.join_keys": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 3 elements"
+        ]
+      },
+      "split.join_keys.field": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"subAccount\" \"billingAccount\" \"serviceName\" \"serviceCategory\" \"region\" \"resourceGroup\" \"cluster\" \"namespace\" \"nodePool\" \"workload\" \"usageUnit\" \"tag\"]"
+        ]
+      },
+      "split.join_keys.label_column": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 100 characters (UTF-16 code units)"
+        ]
+      },
+      "split.join_keys.tag_key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 142 characters (UTF-16 code units)"
+        ]
+      },
+      "split.label_column": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 100 characters (UTF-16 code units)"
+        ]
+      },
+      "split.label_pattern": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 500 characters (UTF-16 code units)"
+        ]
+      },
+      "split.method": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"proportional\" \"even\" \"percent\" \"businessMetric\"]"
+        ]
+      },
+      "split.targets": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at least 1 elements and at most 100 elements"
+        ]
+      },
+      "split.targets.match_pattern": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 500 characters (UTF-16 code units)"
+        ]
+      },
+      "split.targets.match_values": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "must name each value once, compared without case and surrounding spaces",
+          "set must contain at least 1 elements and at most 100 elements"
+        ]
+      },
+      "split.targets.percent": {
+        "type": "Float64",
+        "optional": true
+      },
+      "split.targets.segment_id": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must start with seg_"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_tag_key": {
+    "import": "tag_",
+    "attributes": {
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "is_restricted": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "key": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must not be blank"
+        ]
+      },
+      "visibility": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to shown",
+        "validators": [
+          "value must be one of: [\"shown\" \"preferred\" \"hidden\"]"
+        ]
+      }
+    }
+  },
+  "costnative_tag_policy": {
+    "import": "wsp_",
+    "attributes": {
+      "cost_report_id": {
+        "type": "String",
+        "computed": true
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "rules": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at most 20 elements"
+        ]
+      },
+      "rules.account_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units) + must not be blank",
+          "set must contain at least 1 elements and at most 50 elements"
+        ]
+      },
+      "rules.allowed_tag_values": {
+        "type": "Map of types.SetType[basetypes.StringType]",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: set must contain at least 1 elements and at most 50 elements + element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units) + must not be blank",
+          "map must contain at least 1 elements"
+        ]
+      },
+      "rules.provider_key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"aws\" \"azure\" \"gcp\" \"oracle\" \"alibaba\" \"ibm\" \"digitalOcean\" \"linode\" \"vultr\" \"hetzner\" \"tCloudPublic\" \"upCloud\" \"gcore\" \"leaseweb\" \"ovh\" \"scaleway\" \"ionos\" \"coreWeave\" \"kubernetes\" \"openShift\" \"rancher\" \"databricks\" \"snowflake\" \"snowflakeFocus\" \"bigQuery\" \"redshift\" \"firebolt\" \"starburst\" \"mongoDbAtlas\" \"planetScale\" \"cockroachDb\" \"redis\" \"supabase\" \"neon\" \"fauna\" \"timescale\" \"clickHouseCloud\" \"aiven\" \"datadog\" \"newRelic\" \"splunk\" \"elastic\" \"grafana\" \"dynatrace\" \"honeycomb\" \"coralogix\" \"confluent\" \"kafka\" \"pulsar\" \"temporalCloud\" \"cloudflare\" \"fastly\" \"akamai\" \"cloudFront\" \"bunny\" \"gitHub\" \"gitLab\" \"circleCi\" \"buildkite\" \"codefresh\" \"vercel\" \"netlify\" \"railway\" \"render\" \"fly\" \"heroku\" \"cleverCloud\" \"scalingo\" \"upsun\" \"openAi\" \"anthropic\" \"huggingFace\" \"cohere\" \"replicate\" \"azureOpenAi\" \"awsBedrock\" \"vertexAi\" \"cursor\" \"openRouter\" \"mistral\" \"deepl\" \"twilio\" \"sendGrid\" \"mailgun\" \"salesforce\" \"atlassian\" \"slack\" \"zoom\" \"ramp\" \"elevenLabs\" \"fireworksAi\" \"togetherAi\" \"xAi\" \"deepgram\" \"baseten\" \"cartesia\" \"bytePlus\" \"klingAi\" \"liteLlm\" \"metronome\" \"amplitude\" \"googleSheets\" \"tsuga\" \"bigQueryTable\" \"parquetFiles\" \"langfuse\" \"custom\" \"focusExport\" \"cloudKitty\"]"
+        ]
+      },
+      "rules.required_tag_keys": {
+        "type": "Set of basetypes.StringType",
+        "required": true,
+        "validators": [
+          "element value must satisfy all validations: must be 1 to 142 characters (UTF-16 code units) + must not be blank",
+          "set must contain at least 1 elements and at most 20 elements"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_team": {
+    "import": "team_",
+    "attributes": {
+      "anomaly_channel_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must start with app_",
+          "set must contain at least 1 elements and at most 20 elements"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "description": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 500 characters (UTF-16 code units)",
+          "must not start or end with whitespace, which the API trims"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "visibility": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to organization",
+        "validators": [
+          "value must be one of: [\"organization\" \"members\"]"
+        ]
+      }
+    }
+  },
+  "costnative_team_member": {
+    "import": "team_:usr_",
+    "attributes": {
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "is_team_manager": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "role": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"viewer\" \"editor\"]"
+        ]
+      },
+      "team_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with team_"
+        ]
+      },
+      "user_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with usr_"
+        ]
+      }
+    }
+  },
+  "costnative_team_workspace_access": {
+    "import": "team_:wsp_",
+    "attributes": {
+      "access_level": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"noAccess\" \"canView\" \"canEdit\"]"
+        ]
+      },
+      "default_dashboard_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with dsh_"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "report_defaults": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "report_defaults.cost_basis": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"billed\" \"effective\" \"list\" \"contracted\"]"
+        ]
+      },
+      "report_defaults.saved_filter_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that at least one attribute from this collection is set: [\u003c.cost_basis]",
+          "must start with flt_"
+        ]
+      },
+      "team_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with team_"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_virtual_tag": {
+    "import": "vtag_",
+    "attributes": {
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "default_value": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 256 characters (UTF-16 code units)"
+        ]
+      },
+      "description": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 1000 characters (UTF-16 code units)",
+          "must not be blank; leave it unset for no description"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "key": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 128 characters (UTF-16 code units)"
+        ]
+      },
+      "owner_user_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with usr_"
+        ]
+      },
+      "provider_tag_keys": {
+        "type": "List of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "list must contain at most 10 elements"
+        ]
+      },
+      "rules": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at most 50 elements"
+        ]
+      },
+      "rules.filter": {
+        "type": "String",
+        "required": true
+      },
+      "rules.value": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 256 characters (UTF-16 code units)"
+        ]
+      },
+      "value_mappings": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at most 100 elements",
+          "must name each spelling once across every spellings, compared without case"
+        ]
+      },
+      "value_mappings.spellings": {
+        "type": "Set of basetypes.StringType",
+        "required": true,
+        "validators": [
+          "element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units)",
+          "set must contain at least 1 elements and at most 100 elements"
+        ]
+      },
+      "value_mappings.value": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 256 characters (UTF-16 code units)"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_workspace": {
+    "import": "wsp_",
+    "attributes": {
+      "anomalies_exclude_commitment_fees": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "anomalies_exclude_marketplace": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "anomaly_channel_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must start with app_",
+          "set must contain at least 1 elements and at most 20 elements"
+        ]
+      },
+      "anomaly_notification_threshold": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to 0",
+        "validators": [
+          "must be a decimal amount with at most 8 decimals, such as \"1250.50\""
+        ]
+      },
+      "commitment_expiry_channel_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "element value must satisfy all validations: must start with app_",
+          "set must contain at least 1 elements and at most 20 elements"
+        ]
+      },
+      "commitment_expiry_notice_days": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to 30",
+        "validators": [
+          "value must be between 7 and 180"
+        ]
+      },
+      "conversion_method": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to monthlyAverage",
+        "validators": [
+          "value must be one of: [\"monthlyAverage\" \"transactionDate\"]"
+        ]
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "currency": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be an ISO 4217 code in capitals, such as EUR"
+        ]
+      },
+      "deletion_protection": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "idle_capacity_spread": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to off",
+        "validators": [
+          "value must be one of: [\"off\" \"byCluster\" \"byNode\"]"
+        ]
+      },
+      "is_anomaly_notification_enabled": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "is_collection_enabled": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "is_currency_conversion_enabled": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "name": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "record_day": {
+        "type": "Int64",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to 16",
+        "validators": [
+          "value must be between 1 and 28"
+        ]
+      },
+      "report_defaults": {
+        "type": "SingleNested",
+        "optional": true,
+        "computed": true
+      },
+      "report_defaults.comparison_mode": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"previousPeriod\" \"samePeriodLastYear\" \"none\"]"
+        ]
+      },
+      "report_defaults.cost_basis": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"billed\" \"effective\" \"list\" \"contracted\"]"
+        ]
+      },
+      "report_defaults.date_range": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"thisMonth\" \"lastMonth\" \"last7Days\" \"last30Days\" \"last90Days\" \"yearToDate\" \"thisQuarter\" \"lastQuarter\" \"thisYear\" \"lastYear\" \"last3Days\" \"last14Days\" \"last3Months\" \"last6Months\" \"last12Months\" \"last24Months\" \"last36Months\" \"last3CompleteMonths\" \"last6CompleteMonths\" \"last12CompleteMonths\" \"last24CompleteMonths\" \"last36CompleteMonths\" \"throughMonthEnd\" \"throughNextMonth\" \"throughNext3Months\" \"throughNext6Months\" \"thisWeek\" \"lastWeek\" \"last4Weeks\" \"last12Weeks\" \"last4CompleteWeeks\" \"last12CompleteWeeks\" \"throughQuarterEnd\" \"throughYearEnd\"]"
+        ]
+      },
+      "report_defaults.granularity": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"hour\" \"day\" \"week\" \"month\" \"quarter\" \"cumulative\"]"
+        ]
+      },
+      "report_defaults.include_credits": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "report_defaults.include_refunds": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "report_defaults.include_tax": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "report_defaults.shared_cost_display": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"split\" \"shownOnItsOwn\"]"
+        ]
+      },
+      "report_defaults.show_estimates": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "report_defaults.show_forecast": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "spread_commitment_discounts": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to false"
+      },
+      "time_zone": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to UTC",
+        "validators": [
+          "must be an IANA time zone, such as \"Europe/Berlin\""
+        ]
+      }
+    }
+  },
+  "costnative_workspace_connection": {
+    "import": "wsp_:wpr_",
+    "attributes": {
+      "account_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "set must contain at least 1 elements"
+        ]
+      },
+      "connection_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with prv_"
+        ]
+      },
+      "connection_name": {
+        "type": "String",
+        "computed": true
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "is_enabled": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true,
+        "default": "value defaults to true"
+      },
+      "provider_key": {
+        "type": "String",
+        "computed": true
+      },
+      "workspace_id": {
+        "type": "String",
+        "required": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "costnative_workspace_defaults": {
+    "import": "wsp_",
+    "attributes": {
+      "default_dashboard_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with dsh_"
+        ]
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "report_defaults": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "report_defaults.saved_filter_id": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "must start with flt_"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "replaces": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_anomalies": {
+    "attributes": {
+      "anomalies": {
+        "type": "ListNested",
+        "computed": true
+      },
+      "anomalies.acknowledged_at": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.actual_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.anomaly_date": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.attributed_resource_id": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.attributed_sku": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.connection_id": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.currency": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.detected_at": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.deviation_percent": {
+        "type": "Float64",
+        "computed": true
+      },
+      "anomalies.expected_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.id": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.main_part": {
+        "type": "SingleNested",
+        "computed": true
+      },
+      "anomalies.main_part.offset": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.main_part.part": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.main_part.percent": {
+        "type": "Float64",
+        "computed": true
+      },
+      "anomalies.region": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.resource_contributors": {
+        "type": "ListNested",
+        "computed": true
+      },
+      "anomalies.resource_contributors.account_id": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.resource_contributors.increase": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.resource_contributors.resource_id": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.rise_split": {
+        "type": "SingleNested",
+        "computed": true
+      },
+      "anomalies.rise_split.mix_change": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.rise_split.rate_change": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.rise_split.unsplit_change": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.rise_split.usage_change": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.rise_start_date": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.service_name": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.severity": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.sku_contributors": {
+        "type": "ListNested",
+        "computed": true
+      },
+      "anomalies.sku_contributors.increase": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.sku_contributors.sku": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.status": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.type": {
+        "type": "String",
+        "computed": true
+      },
+      "anomalies.workspace_id": {
+        "type": "String",
+        "computed": true
+      },
+      "connection_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: must start with prv_",
+          "set must contain at least 1 elements and at most 100 elements"
+        ]
+      },
+      "end_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "limit": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be at least 1"
+        ]
+      },
+      "severities": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: value must be one of: [\"low\" \"medium\" \"high\" \"critical\"]"
+        ]
+      },
+      "start_date": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "statuses": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: value must be one of: [\"open\" \"acknowledged\" \"archived\" \"ignored\"]"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_budget": {
+    "attributes": {
+      "current_spend": {
+        "type": "String",
+        "computed": true
+      },
+      "history_start_date": {
+        "type": "String",
+        "computed": true
+      },
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with bud_"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "spend_availability": {
+        "type": "String",
+        "computed": true
+      },
+      "status": {
+        "type": "String",
+        "computed": true
+      },
+      "unconverted": {
+        "type": "ListNested",
+        "computed": true
+      },
+      "unconverted.amount": {
+        "type": "String",
+        "computed": true
+      },
+      "unconverted.currency": {
+        "type": "String",
+        "computed": true
+      },
+      "used_percent": {
+        "type": "Float64",
+        "computed": true
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_business_metric": {
+    "attributes": {
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with bmt_"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_commitments": {
+    "attributes": {
+      "account_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units)",
+          "set must contain at most 50 elements"
+        ]
+      },
+      "commitments": {
+        "type": "ListNested",
+        "computed": true
+      },
+      "commitments.account_id": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.connection_id": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.connection_name": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.currency": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.days_until_expiry": {
+        "type": "Int64",
+        "computed": true
+      },
+      "commitments.description": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.ends_at": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.full_term_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.hourly_commitment": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.id": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.last_read_at": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.payment_option": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.provider_key": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.provider_status": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.region": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.remaining_amount": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.service_name": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.starts_at": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.status": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.term_years": {
+        "type": "Int64",
+        "computed": true
+      },
+      "commitments.type": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.unused_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.utilization_end_date": {
+        "type": "String",
+        "computed": true
+      },
+      "commitments.utilization_percent": {
+        "type": "Float64",
+        "computed": true
+      },
+      "commitments.utilization_start_date": {
+        "type": "String",
+        "computed": true
+      },
+      "payment_options": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: value must be one of: [\"allUpfront\" \"partialUpfront\" \"noUpfront\"]"
+        ]
+      },
+      "provider_keys": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: value must be one of: [\"aws\" \"azure\" \"gcp\" \"oracle\" \"alibaba\" \"ibm\" \"digitalOcean\" \"linode\" \"vultr\" \"hetzner\" \"tCloudPublic\" \"upCloud\" \"gcore\" \"leaseweb\" \"ovh\" \"scaleway\" \"ionos\" \"coreWeave\" \"kubernetes\" \"openShift\" \"rancher\" \"databricks\" \"snowflake\" \"snowflakeFocus\" \"bigQuery\" \"redshift\" \"firebolt\" \"starburst\" \"mongoDbAtlas\" \"planetScale\" \"cockroachDb\" \"redis\" \"supabase\" \"neon\" \"fauna\" \"timescale\" \"clickHouseCloud\" \"aiven\" \"datadog\" \"newRelic\" \"splunk\" \"elastic\" \"grafana\" \"dynatrace\" \"honeycomb\" \"coralogix\" \"confluent\" \"kafka\" \"pulsar\" \"temporalCloud\" \"cloudflare\" \"fastly\" \"akamai\" \"cloudFront\" \"bunny\" \"gitHub\" \"gitLab\" \"circleCi\" \"buildkite\" \"codefresh\" \"vercel\" \"netlify\" \"railway\" \"render\" \"fly\" \"heroku\" \"cleverCloud\" \"scalingo\" \"upsun\" \"openAi\" \"anthropic\" \"huggingFace\" \"cohere\" \"replicate\" \"azureOpenAi\" \"awsBedrock\" \"vertexAi\" \"cursor\" \"openRouter\" \"mistral\" \"deepl\" \"twilio\" \"sendGrid\" \"mailgun\" \"salesforce\" \"atlassian\" \"slack\" \"zoom\" \"ramp\" \"elevenLabs\" \"fireworksAi\" \"togetherAi\" \"xAi\" \"deepgram\" \"baseten\" \"cartesia\" \"bytePlus\" \"klingAi\" \"liteLlm\" \"metronome\" \"amplitude\" \"googleSheets\" \"tsuga\" \"bigQueryTable\" \"parquetFiles\" \"langfuse\" \"custom\" \"focusExport\" \"cloudKitty\"]"
+        ]
+      },
+      "regions": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units)",
+          "set must contain at most 50 elements"
+        ]
+      },
+      "service_names": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units)",
+          "set must contain at most 50 elements"
+        ]
+      },
+      "statuses": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: value must be one of: [\"active\" \"expiring\" \"expired\" \"unknown\"]"
+        ]
+      },
+      "term_years": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"1\" \"3\" \"5\"]"
+        ]
+      },
+      "types": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: value must be one of: [\"reservation\" \"savingsPlan\" \"committedUseDiscount\" \"consumptionCommitment\"]"
+        ]
+      },
+      "unread_connections": {
+        "type": "ListNested",
+        "computed": true
+      },
+      "unread_connections.connection_id": {
+        "type": "String",
+        "computed": true
+      },
+      "unread_connections.connection_name": {
+        "type": "String",
+        "computed": true
+      },
+      "unread_connections.detail": {
+        "type": "String",
+        "computed": true
+      },
+      "unread_connections.provider_key": {
+        "type": "String",
+        "computed": true
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_connection": {
+    "attributes": {
+      "account_id": {
+        "type": "String",
+        "computed": true
+      },
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "description": {
+        "type": "String",
+        "computed": true
+      },
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with prv_"
+        ]
+      },
+      "is_automatic_sync_enabled": {
+        "type": "Bool",
+        "computed": true
+      },
+      "last_sync_at": {
+        "type": "String",
+        "computed": true
+      },
+      "last_sync_failure_reason": {
+        "type": "String",
+        "computed": true
+      },
+      "last_sync_status": {
+        "type": "String",
+        "computed": true
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true
+      },
+      "next_sync_at": {
+        "type": "String",
+        "computed": true
+      },
+      "provider_key": {
+        "type": "String",
+        "computed": true
+      },
+      "settings": {
+        "type": "Map of basetypes.StringType",
+        "computed": true
+      },
+      "status": {
+        "type": "String",
+        "computed": true
+      },
+      "sync_interval_minutes": {
+        "type": "Int64",
+        "computed": true
+      },
+      "updated_at": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "data.costnative_connections": {
+    "attributes": {
+      "connections": {
+        "type": "ListNested",
+        "computed": true
+      },
+      "connections.account_id": {
+        "type": "String",
+        "computed": true
+      },
+      "connections.created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "connections.description": {
+        "type": "String",
+        "computed": true
+      },
+      "connections.id": {
+        "type": "String",
+        "computed": true
+      },
+      "connections.is_automatic_sync_enabled": {
+        "type": "Bool",
+        "computed": true
+      },
+      "connections.last_sync_at": {
+        "type": "String",
+        "computed": true
+      },
+      "connections.last_sync_failure_reason": {
+        "type": "String",
+        "computed": true
+      },
+      "connections.last_sync_status": {
+        "type": "String",
+        "computed": true
+      },
+      "connections.name": {
+        "type": "String",
+        "computed": true
+      },
+      "connections.provider_key": {
+        "type": "String",
+        "computed": true
+      },
+      "connections.settings": {
+        "type": "Map of basetypes.StringType",
+        "computed": true
+      },
+      "connections.status": {
+        "type": "String",
+        "computed": true
+      },
+      "connections.sync_interval_minutes": {
+        "type": "Int64",
+        "computed": true
+      }
+    }
+  },
+  "data.costnative_cost_adjustment": {
+    "attributes": {
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with cad_"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      }
+    }
+  },
+  "data.costnative_cost_report": {
+    "attributes": {
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with crp_"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_cost_summary": {
+    "attributes": {
+      "change": {
+        "type": "String",
+        "computed": true
+      },
+      "change_percent": {
+        "type": "Float64",
+        "computed": true
+      },
+      "compared_through_date": {
+        "type": "String",
+        "computed": true
+      },
+      "connection_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: must start with prv_",
+          "set must contain at least 1 elements and at most 100 elements"
+        ]
+      },
+      "cost_basis": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"billed\" \"effective\" \"list\" \"contracted\"]"
+        ]
+      },
+      "currency": {
+        "type": "String",
+        "computed": true
+      },
+      "date_range": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that if an attribute is set, these are not set: \"[start_date,end_date]\"",
+          "value must be one of: [\"thisMonth\" \"lastMonth\" \"last7Days\" \"last30Days\" \"last90Days\" \"yearToDate\" \"thisQuarter\" \"lastQuarter\" \"thisYear\" \"lastYear\" \"last3Days\" \"last14Days\" \"last3Months\" \"last6Months\" \"last12Months\" \"last24Months\" \"last36Months\" \"last3CompleteMonths\" \"last6CompleteMonths\" \"last12CompleteMonths\" \"last24CompleteMonths\" \"last36CompleteMonths\" \"throughMonthEnd\" \"throughNextMonth\" \"throughNext3Months\" \"throughNext6Months\" \"thisWeek\" \"lastWeek\" \"last4Weeks\" \"last12Weeks\" \"last4CompleteWeeks\" \"last12CompleteWeeks\" \"throughQuarterEnd\" \"throughYearEnd\"]"
+        ]
+      },
+      "end_date": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "Ensure that if an attribute is set, also these are set: \"[start_date]\"",
+          "must be a date as YYYY-MM-DD",
+          "must not be before start_date"
+        ]
+      },
+      "filter": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that if an attribute is set, these are not set: \"[saved_filter_id]\""
+        ]
+      },
+      "history_start_date": {
+        "type": "String",
+        "computed": true
+      },
+      "include_credits": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "include_estimates": {
+        "type": "Bool",
+        "optional": true
+      },
+      "include_refunds": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "include_tax": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "saved_filter_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with flt_"
+        ]
+      },
+      "start_date": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "Ensure that if an attribute is set, also these are set: \"[end_date]\"",
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "total_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "total_effective_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "total_estimated_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "total_list_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_costs": {
+    "attributes": {
+      "connection_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: must start with prv_",
+          "set must contain at least 1 elements and at most 100 elements"
+        ]
+      },
+      "connections_without_hours": {
+        "type": "List of basetypes.StringType",
+        "computed": true
+      },
+      "cost_basis": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "value must be one of: [\"billed\" \"effective\" \"list\" \"contracted\"]"
+        ]
+      },
+      "costs": {
+        "type": "ListNested",
+        "computed": true
+      },
+      "costs.cost": {
+        "type": "String",
+        "computed": true
+      },
+      "costs.currency": {
+        "type": "String",
+        "computed": true
+      },
+      "costs.date": {
+        "type": "String",
+        "computed": true
+      },
+      "costs.dimensions": {
+        "type": "Map of basetypes.StringType",
+        "computed": true
+      },
+      "costs.effective_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "costs.estimated_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "costs.hour": {
+        "type": "String",
+        "computed": true
+      },
+      "costs.list_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "costs.quantity": {
+        "type": "Float64",
+        "computed": true
+      },
+      "costs.unit": {
+        "type": "String",
+        "computed": true
+      },
+      "count_of": {
+        "type": "SingleNested",
+        "optional": true
+      },
+      "count_of.dimension": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"provider\" \"providerName\" \"subAccount\" \"serviceName\" \"region\" \"resourceName\" \"chargeCategory\" \"tag\" \"virtualTag\" \"cluster\" \"namespace\" \"billingAccount\" \"serviceCategory\" \"serviceSubcategory\" \"usageUnit\" \"chargeClass\" \"tagged\" \"resourceId\" \"commitmentStatus\" \"commitmentType\" \"pricingCategory\" \"sku\" \"commitmentId\" \"operation\" \"chargeDescription\" \"resourceType\" \"productFamily\" \"skuId\" \"invoiceId\" \"invoiceIssuer\" \"billingPeriod\" \"resourceGroup\" \"availabilityZone\" \"chargeFrequency\" \"marketplace\" \"regionCountry\" \"workload\" \"nodePool\" \"machineType\" \"machineFamily\" \"lookupColumn\" \"purchaseOption\" \"connection\"]"
+        ]
+      },
+      "count_of.key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "currency": {
+        "type": "String",
+        "computed": true
+      },
+      "date_range": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that if an attribute is set, these are not set: \"[start_date,end_date]\"",
+          "value must be one of: [\"thisMonth\" \"lastMonth\" \"last7Days\" \"last30Days\" \"last90Days\" \"yearToDate\" \"thisQuarter\" \"lastQuarter\" \"thisYear\" \"lastYear\" \"last3Days\" \"last14Days\" \"last3Months\" \"last6Months\" \"last12Months\" \"last24Months\" \"last36Months\" \"last3CompleteMonths\" \"last6CompleteMonths\" \"last12CompleteMonths\" \"last24CompleteMonths\" \"last36CompleteMonths\" \"throughMonthEnd\" \"throughNextMonth\" \"throughNext3Months\" \"throughNext6Months\" \"thisWeek\" \"lastWeek\" \"last4Weeks\" \"last12Weeks\" \"last4CompleteWeeks\" \"last12CompleteWeeks\" \"throughQuarterEnd\" \"throughYearEnd\"]"
+        ]
+      },
+      "end_date": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "Ensure that if an attribute is set, also these are set: \"[start_date]\"",
+          "must be a date as YYYY-MM-DD",
+          "must not be before start_date"
+        ]
+      },
+      "filter": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that if an attribute is set, these are not set: \"[saved_filter_id]\""
+        ]
+      },
+      "granularity": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"hour\" \"day\" \"week\" \"month\" \"quarter\" \"cumulative\"]"
+        ]
+      },
+      "group_by": {
+        "type": "ListNested",
+        "optional": true,
+        "validators": [
+          "list must contain at most 4 elements"
+        ]
+      },
+      "group_by.dimension": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"provider\" \"providerName\" \"subAccount\" \"serviceName\" \"region\" \"resourceName\" \"chargeCategory\" \"tag\" \"virtualTag\" \"segment\" \"cluster\" \"namespace\" \"billingAccount\" \"serviceCategory\" \"serviceSubcategory\" \"usageUnit\" \"chargeClass\" \"tagged\" \"resourceId\" \"commitmentStatus\" \"commitmentType\" \"pricingCategory\" \"sku\" \"commitmentId\" \"operation\" \"chargeDescription\" \"resourceType\" \"productFamily\" \"skuId\" \"invoiceId\" \"invoiceIssuer\" \"billingPeriod\" \"resourceGroup\" \"availabilityZone\" \"chargeFrequency\" \"marketplace\" \"regionCountry\" \"workload\" \"nodePool\" \"machineType\" \"machineFamily\" \"lookupColumn\" \"purchaseOption\" \"connection\"]"
+        ]
+      },
+      "group_by.key": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "history_start_date": {
+        "type": "String",
+        "computed": true
+      },
+      "include_credits": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "include_estimates": {
+        "type": "Bool",
+        "optional": true
+      },
+      "include_refunds": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "include_tax": {
+        "type": "Bool",
+        "optional": true,
+        "computed": true
+      },
+      "limit": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be at least 1"
+        ]
+      },
+      "measure": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"cost\" \"usage\" \"count\" \"normalizedUsage\"]"
+        ]
+      },
+      "saved_filter_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with flt_"
+        ]
+      },
+      "start_date": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "Ensure that if an attribute is set, also these are set: \"[end_date]\"",
+          "must be a date as YYYY-MM-DD"
+        ]
+      },
+      "total_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "total_estimated_cost": {
+        "type": "String",
+        "computed": true
+      },
+      "total_row_count": {
+        "type": "Int64",
+        "computed": true
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_dashboard": {
+    "attributes": {
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with dsh_"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_folder": {
+    "attributes": {
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with fld_"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "parent_folder_id": {
+        "type": "String",
+        "computed": true
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_notification_channel": {
+    "attributes": {
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with app_"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      }
+    }
+  },
+  "data.costnative_plan": {
+    "attributes": {
+      "collection_pause_message": {
+        "type": "String",
+        "computed": true
+      },
+      "collection_pause_reason": {
+        "type": "String",
+        "computed": true
+      },
+      "currency": {
+        "type": "String",
+        "computed": true
+      },
+      "current_period_end_date": {
+        "type": "String",
+        "computed": true
+      },
+      "current_period_start_date": {
+        "type": "String",
+        "computed": true
+      },
+      "features": {
+        "type": "List of basetypes.StringType",
+        "computed": true
+      },
+      "history_days": {
+        "type": "Int64",
+        "computed": true
+      },
+      "is_collection_paused": {
+        "type": "Bool",
+        "computed": true
+      },
+      "max_allocation_rules": {
+        "type": "Int64",
+        "computed": true
+      },
+      "max_backfill_months": {
+        "type": "Int64",
+        "computed": true
+      },
+      "max_bytes_per_month": {
+        "type": "Int64",
+        "computed": true
+      },
+      "max_connections": {
+        "type": "Int64",
+        "computed": true
+      },
+      "max_records_per_month": {
+        "type": "Int64",
+        "computed": true
+      },
+      "overridden_limits": {
+        "type": "List of basetypes.StringType",
+        "computed": true
+      },
+      "plan_code": {
+        "type": "String",
+        "computed": true
+      },
+      "plan_name": {
+        "type": "String",
+        "computed": true
+      },
+      "spend_ceiling": {
+        "type": "String",
+        "computed": true
+      },
+      "spend_plan_code": {
+        "type": "String",
+        "computed": true
+      },
+      "status": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "data.costnative_provider_trust_identity": {
+    "attributes": {
+      "audience": {
+        "type": "String",
+        "computed": true
+      },
+      "directory_customer_id": {
+        "type": "String",
+        "computed": true
+      },
+      "external_id": {
+        "type": "String",
+        "computed": true
+      },
+      "google_organization_id": {
+        "type": "String",
+        "computed": true
+      },
+      "issuer": {
+        "type": "String",
+        "computed": true
+      },
+      "principal_arn": {
+        "type": "String",
+        "computed": true
+      },
+      "provider_key": {
+        "type": "String",
+        "required": true,
+        "validators": [
+          "value must be one of: [\"aws\" \"azure\" \"gcp\" \"oracle\" \"alibaba\" \"ibm\" \"digitalOcean\" \"linode\" \"vultr\" \"hetzner\" \"tCloudPublic\" \"upCloud\" \"gcore\" \"leaseweb\" \"ovh\" \"scaleway\" \"ionos\" \"coreWeave\" \"kubernetes\" \"openShift\" \"rancher\" \"databricks\" \"snowflake\" \"snowflakeFocus\" \"bigQuery\" \"redshift\" \"firebolt\" \"starburst\" \"mongoDbAtlas\" \"planetScale\" \"cockroachDb\" \"redis\" \"supabase\" \"neon\" \"fauna\" \"timescale\" \"clickHouseCloud\" \"aiven\" \"datadog\" \"newRelic\" \"splunk\" \"elastic\" \"grafana\" \"dynatrace\" \"honeycomb\" \"coralogix\" \"confluent\" \"kafka\" \"pulsar\" \"temporalCloud\" \"cloudflare\" \"fastly\" \"akamai\" \"cloudFront\" \"bunny\" \"gitHub\" \"gitLab\" \"circleCi\" \"buildkite\" \"codefresh\" \"vercel\" \"netlify\" \"railway\" \"render\" \"fly\" \"heroku\" \"cleverCloud\" \"scalingo\" \"upsun\" \"openAi\" \"anthropic\" \"huggingFace\" \"cohere\" \"replicate\" \"azureOpenAi\" \"awsBedrock\" \"vertexAi\" \"cursor\" \"openRouter\" \"mistral\" \"deepl\" \"twilio\" \"sendGrid\" \"mailgun\" \"salesforce\" \"atlassian\" \"slack\" \"zoom\" \"ramp\" \"elevenLabs\" \"fireworksAi\" \"togetherAi\" \"xAi\" \"deepgram\" \"baseten\" \"cartesia\" \"bytePlus\" \"klingAi\" \"liteLlm\" \"metronome\" \"amplitude\" \"googleSheets\" \"tsuga\" \"bigQueryTable\" \"parquetFiles\" \"langfuse\" \"custom\" \"focusExport\" \"cloudKitty\"]"
+        ]
+      },
+      "region": {
+        "type": "String",
+        "computed": true
+      },
+      "service_account_email": {
+        "type": "String",
+        "computed": true
+      },
+      "subject": {
+        "type": "String",
+        "computed": true
+      },
+      "template_url": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "data.costnative_saved_filter": {
+    "attributes": {
+      "filter": {
+        "type": "String",
+        "computed": true
+      },
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with flt_"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_savings_findings": {
+    "attributes": {
+      "account_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units)",
+          "set must contain at most 50 elements"
+        ]
+      },
+      "connection_ids": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: must start with prv_",
+          "set must contain at most 50 elements"
+        ]
+      },
+      "efforts": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: value must be one of: [\"low\" \"medium\" \"high\"]"
+        ]
+      },
+      "found_within_days": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be between 1 and 365"
+        ]
+      },
+      "min_monthly_saving": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be a decimal amount with at most 8 decimals, such as \"1250.50\""
+        ]
+      },
+      "owner_name": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must be 1 to 200 characters (UTF-16 code units)"
+        ]
+      },
+      "owner_segment_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "Ensure that if an attribute is set, these are not set: \"[owner_name]\"",
+          "must start with seg_"
+        ]
+      },
+      "regions": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: must be 1 to 256 characters (UTF-16 code units)",
+          "set must contain at most 50 elements"
+        ]
+      },
+      "savings_findings": {
+        "type": "ListNested",
+        "computed": true
+      },
+      "savings_findings.accepted_at": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.account_id": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.confidence": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.currency": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.decline_reason": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.declined_at": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.effort": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.estimate_basis": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.estimated_monthly_saving": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.evidence": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.filter_query": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.id": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.implemented_at": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.last_measurement": {
+        "type": "SingleNested",
+        "computed": true
+      },
+      "savings_findings.last_measurement.filter_query": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.last_measurement.measured_at": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.last_measurement.monthly_saving": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.last_measurement.outcome": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.last_seen_at": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.owner_name": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.owner_segment_id": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.owner_segment_name": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.recommendation_type": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.region": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.resource_id": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.risk": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.savings_decline_rule_id": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.source": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.status": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.title": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.type": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.updated_at": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.verified_at": {
+        "type": "String",
+        "computed": true
+      },
+      "savings_findings.verified_monthly_saving": {
+        "type": "String",
+        "computed": true
+      },
+      "sort": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "value must be one of: [\"newest\" \"largestSaving\"]"
+        ]
+      },
+      "sources": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: value must be one of: [\"manual\" \"awsCostOptimizationHub\" \"azureAdvisor\" \"gcpRecommender\" \"curated\" \"billingAnalysis\" \"kubernetesAnalysis\" \"awsCostExplorer\" \"azureResourceGraph\" \"gcpClusterRecommender\" \"snowflakeUsage\" \"databricksUsage\" \"gitHubCopilotSeats\"]"
+        ]
+      },
+      "stages": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: value must be one of: [\"toReview\" \"inProgress\" \"verified\" \"closed\"]"
+        ]
+      },
+      "types": {
+        "type": "Set of basetypes.StringType",
+        "optional": true,
+        "validators": [
+          "All values in the set must be configured",
+          "element value must satisfy all validations: value must be one of: [\"rightsizing\" \"idle\" \"generational\" \"storage\" \"commitmentPurchase\" \"extendedSupport\" \"pricingTier\" \"dataTransfer\" \"other\"]"
+        ]
+      },
+      "without_owner": {
+        "type": "Bool",
+        "optional": true,
+        "validators": [
+          "must not be true when one of these is set: owner_segment_id, owner_name"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_segment": {
+    "attributes": {
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with seg_"
+        ]
+      },
+      "is_shared": {
+        "type": "Bool",
+        "computed": true
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  },
+  "data.costnative_team": {
+    "attributes": {
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with team_"
+        ]
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      }
+    }
+  },
+  "data.costnative_user": {
+    "attributes": {
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "email": {
+        "type": "String",
+        "required": true
+      },
+      "first_name": {
+        "type": "String",
+        "computed": true
+      },
+      "id": {
+        "type": "String",
+        "computed": true
+      },
+      "last_name": {
+        "type": "String",
+        "computed": true
+      },
+      "role": {
+        "type": "String",
+        "computed": true
+      },
+      "status": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "data.costnative_workspace": {
+    "attributes": {
+      "created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "currency": {
+        "type": "String",
+        "computed": true
+      },
+      "id": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      },
+      "idle_capacity_spread": {
+        "type": "String",
+        "computed": true
+      },
+      "is_collection_enabled": {
+        "type": "Bool",
+        "computed": true
+      },
+      "name": {
+        "type": "String",
+        "optional": true,
+        "computed": true,
+        "validators": [
+          "string length must be at least 1"
+        ]
+      },
+      "spread_commitment_discounts": {
+        "type": "Bool",
+        "computed": true
+      },
+      "time_zone": {
+        "type": "String",
+        "computed": true
+      },
+      "updated_at": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "data.costnative_workspaces": {
+    "attributes": {
+      "workspaces": {
+        "type": "ListNested",
+        "computed": true
+      },
+      "workspaces.created_at": {
+        "type": "String",
+        "computed": true
+      },
+      "workspaces.currency": {
+        "type": "String",
+        "computed": true
+      },
+      "workspaces.id": {
+        "type": "String",
+        "computed": true
+      },
+      "workspaces.name": {
+        "type": "String",
+        "computed": true
+      },
+      "workspaces.time_zone": {
+        "type": "String",
+        "computed": true
+      },
+      "workspaces.updated_at": {
+        "type": "String",
+        "computed": true
+      }
+    }
+  },
+  "provider": {
+    "attributes": {
+      "api_token": {
+        "type": "String",
+        "optional": true,
+        "sensitive": true
+      },
+      "base_url": {
+        "type": "String",
+        "optional": true
+      },
+      "timeout": {
+        "type": "Int64",
+        "optional": true,
+        "validators": [
+          "value must be at least 1"
+        ]
+      },
+      "workspace_id": {
+        "type": "String",
+        "optional": true,
+        "validators": [
+          "must start with wsp_"
+        ]
+      }
+    }
+  }
+}

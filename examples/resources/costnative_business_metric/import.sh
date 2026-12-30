@@ -1,0 +1,1 @@
+terraform import costnative_business_metric.customers bmt_0000000000000000000001

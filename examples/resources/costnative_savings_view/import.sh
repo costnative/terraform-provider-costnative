@@ -1,0 +1,1 @@
+terraform import costnative_savings_view.rightsizing svw_0000000000000000000001
